@@ -4,12 +4,12 @@ import {
   BarcodeScanner,
   LaptopFrame,
   MonitorFrame,
-  PhoneFrame,
   TabletFrame,
 } from "@/components/device-frames";
 import { useLanguage } from "@/components/language-provider";
 import { LatinText } from "@/components/latin-text";
 import { Reveal } from "@/components/reveal";
+import { DeliveryGallery } from "@/components/delivery-gallery";
 
 export function SelectedWork() {
   const { t } = useLanguage();
@@ -70,28 +70,7 @@ export function SelectedWork() {
             </Reveal>
 
             <Reveal delayMs={100}>
-              <div className="az-stage relative mx-auto flex min-h-[22rem] items-end justify-center pb-4 sm:min-h-[26rem] md:min-h-[28rem]">
-                <div
-                  className="pointer-events-none absolute inset-x-8 bottom-0 h-24 rounded-[100%] bg-teal/15 blur-2xl"
-                  aria-hidden
-                />
-                <PhoneFrame
-                  src="/work/delivery/delivery-home-new.jpg"
-                  alt="Delivery app home dashboard"
-                  className="az-float-slow absolute left-[2%] top-[12%] z-10 -rotate-[14deg] opacity-90 sm:left-[5%] sm:top-[8%]"
-                />
-                <PhoneFrame
-                  src="/work/delivery/delivery-deliveries-light.jpg"
-                  alt="Delivery app deliveries list in light mode"
-                  className="az-float relative z-30"
-                  priority
-                />
-                <PhoneFrame
-                  src="/work/delivery/delivery-deliveries-dark.jpg"
-                  alt="Delivery app deliveries list in dark mode"
-                  className="az-float-slow absolute right-0 top-[18%] z-20 rotate-[12deg] opacity-95 sm:right-[3%] sm:top-[14%]"
-                />
-              </div>
+              <DeliveryGallery />
             </Reveal>
           </div>
         </article>
