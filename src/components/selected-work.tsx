@@ -10,6 +10,7 @@ import { useLanguage } from "@/components/language-provider";
 import { LatinText } from "@/components/latin-text";
 import { Reveal } from "@/components/reveal";
 import { DeliveryGallery } from "@/components/delivery-gallery";
+import { DukanProject } from "@/components/dukan-project";
 
 export function SelectedWork() {
   const { t } = useLanguage();
@@ -116,6 +117,8 @@ export function SelectedWork() {
             </Reveal>
           </div>
         </article>
+
+        <DukanProject />
 
         {/* Cafe */}
         <article className="mt-24 border-t border-white/10 pt-16 sm:mt-28 lg:pt-20">

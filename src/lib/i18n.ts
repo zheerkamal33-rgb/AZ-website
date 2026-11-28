@@ -121,7 +121,7 @@ export const messages: Record<Lang, Messages> = {
     workEyebrow: "Work",
     workTitle: "Some projects of ours",
     workIntro:
-      "A handful of things we've built and put into use — delivery, market POS, cafe menus, and pharmacy tools.",
+      "A handful of things we've built and put into use — delivery, market POS, retail management, cafe menus, and pharmacy tools.",
 
     deliveryEyebrow: "Two-sided delivery platform",
     deliveryTitle: "Delivery operations app",
@@ -252,7 +252,7 @@ export const messages: Record<Lang, Messages> = {
     workEyebrow: "کارەکان",
     workTitle: "هەندێک لە پڕۆژەکانمان",
     workIntro:
-      "چەند شتێک کە دروستمان کردوون و خەڵک بەکاریان دەهێنن — گەیاندن، سیستەمی فرۆشتنی بازاڕ، مێنیوی کافێ، و ئامرازی دەرمانخانە.",
+      "چەند شتێک کە دروستمان کردوون و خەڵک بەکاریان دەهێنن — گەیاندن، سیستەمی فرۆشتنی بازاڕ، بەڕێوەبردنی دوکان، مێنیوی کافێ، و ئامرازی دەرمانخانە.",
 
     deliveryEyebrow: "پلاتفۆرمی گەیاندنی دوو لایەنە",
     deliveryTitle: "ئەپی کارەکانی گەیاندن",
