@@ -76,19 +76,19 @@ export function SelectedWork() {
                   aria-hidden
                 />
                 <PhoneFrame
-                  src="/work/delivery/delivery-login.jpg"
-                  alt="Delivery app login"
+                  src="/work/delivery/delivery-home-new.jpg"
+                  alt="Delivery app home dashboard"
                   className="az-float-slow absolute left-[4%] top-[12%] z-10 -rotate-[14deg] opacity-90 sm:left-[8%] sm:top-[8%]"
                 />
                 <PhoneFrame
-                  src="/work/delivery/delivery-deliveries.jpg"
-                  alt="Delivery app deliveries list"
+                  src="/work/delivery/delivery-deliveries-light.jpg"
+                  alt="Delivery app deliveries list in light mode"
                   className="az-float relative z-30"
                   priority
                 />
                 <PhoneFrame
-                  src="/work/delivery/delivery-home.jpg"
-                  alt="Delivery app home"
+                  src="/work/delivery/delivery-deliveries-dark.jpg"
+                  alt="Delivery app deliveries list in dark mode"
                   className="az-float-slow absolute right-[2%] top-[18%] z-20 rotate-[12deg] opacity-95 sm:right-[6%] sm:top-[14%]"
                 />
               </div>
