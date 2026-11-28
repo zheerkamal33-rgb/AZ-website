@@ -125,7 +125,7 @@ export function DeliveryGallery() {
         onPointerUp={(event) => { const start = pointer.current; pointer.current = null; if (start && Math.abs(event.clientX - start.x) > 45 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) navigate(event.clientX < start.x ? 1 : -1); }}
         onPointerCancel={() => { pointer.current = null; }}>
         <div key={selected} className={direction ? "delivery-phone-slide" : undefined} style={{ "--slide-from": `${direction * 55}px` } as React.CSSProperties}>
-          <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-[min(82vw,calc(82dvh*589/1280))] pointer-events-none" sizes="min(82vw, 38dvh)" priority />
+          <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-[min(78vw,calc(78dvh*9/19.5))] pointer-events-none" priority />
         </div>
       </div>
       <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-5 text-white">
