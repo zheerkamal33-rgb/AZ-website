@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import { Expand, Monitor, Smartphone, X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
@@ -23,21 +24,129 @@ const screens = {
 type Device = keyof typeof screens;
 const devices: Device[] = ["desktop", "mobile"];
 const assetPath = "/work/dukan/";
+const rest = "translate3d(0, 0, 0) scale(1)";
+const openDuration = 650;
+const closeDuration = 450;
+
+function sourceTransform(source: HTMLElement, viewer: HTMLElement, target: HTMLElement) {
+  const from = source.getBoundingClientRect();
+  const to = viewer.getBoundingClientRect();
+  const x = from.left + from.width / 2 - to.left - to.width / 2;
+  const y = from.top + from.height / 2 - to.top - to.height / 2;
+  return `translate3d(${x}px, ${y}px, 0) scale(${source.offsetWidth / target.offsetWidth})`;
+}
+
+function DukanScreen({ device, file, label, preview = false }: {
+  device: Device;
+  file: string;
+  label: string;
+  preview?: boolean;
+}) {
+  const desktop = device === "desktop";
+  return (
+    <div className={`relative overflow-hidden border border-[#63749a] shadow-[0_12px_30px_#0008] ${desktop
+      ? "rounded-lg bg-[#141e30] p-1 pb-2 sm:rounded-2xl sm:p-2 sm:pb-3"
+      : "rounded-[12%/5%] bg-[#0d1627] p-[3%]"}`}>
+      {desktop && <div className="mx-auto mb-1 h-0.5 w-6 rounded-full bg-white/35 sm:mb-2 sm:w-10" aria-hidden="true" />}
+      <Image
+        key={file}
+        src={`${assetPath}${file}.png`}
+        alt={label}
+        width={desktop ? 1440 : 780}
+        height={desktop ? 1000 : 1864}
+        unoptimized
+        className={`h-auto w-full ${preview ? "dukan-screen" : ""} ${desktop ? "rounded-sm sm:rounded-md" : "rounded-[9%/4%]"}`}
+      />
+    </div>
+  );
+}
 
 export function DukanProject() {
   const { lang } = useLanguage();
   const [active, setActive] = useState({ desktop: 0, mobile: 0 });
-  const [viewerDevice, setViewerDevice] = useState<Device>("desktop");
+  const [viewerDevice, setViewerDevice] = useState<Device | null>(null);
+  const [closing, setClosing] = useState(false);
   const dialog = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement | null>(null);
+  const expanded = useRef<HTMLDivElement>(null);
+  const animation = useRef<Animation | null>(null);
   const isKurdish = lang === "ku";
   const desktop = screens.desktop[active.desktop];
   const mobile = screens.mobile[active.mobile];
-  const current = screens[viewerDevice][active[viewerDevice]];
+  const current = viewerDevice && screens[viewerDevice][active[viewerDevice]];
   const openLabel = isKurdish ? "گەورەکردنی وێنە" : "Enlarge screenshot";
 
-  function open(device: Device) {
+  useLayoutEffect(() => {
+    const viewer = dialog.current;
+    const source = trigger.current;
+    const target = expanded.current;
+    if (!viewerDevice || !viewer || !source || !target) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    viewer.showModal();
+
+    const fit = () => {
+      const width = source.offsetWidth;
+      const height = source.offsetHeight;
+      const scale = Math.min(viewer.clientWidth * 0.94 / width, viewer.clientHeight * 0.82 / height);
+      target.style.width = `${width * scale}px`;
+      target.style.height = `${height * scale}px`;
+      target.style.setProperty("--dukan-frame-width", `${width}px`);
+      target.style.setProperty("--dukan-frame-scale", String(scale));
+    };
+    fit();
+
+    const resize = new ResizeObserver(fit);
+    resize.observe(source);
+    resize.observe(viewer);
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      animation.current = target.animate(
+        [{ transform: sourceTransform(source, viewer, target) }, { transform: rest }],
+        { duration: openDuration, easing: "cubic-bezier(.42,0,.18,1)" },
+      );
+    }
+
+    return () => {
+      resize.disconnect();
+      animation.current?.cancel();
+      viewer.close();
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [viewerDevice]);
+
+  function open(device: Device, source: HTMLButtonElement) {
+    trigger.current = source;
     setViewerDevice(device);
-    dialog.current?.showModal();
+  }
+
+  function close() {
+    const viewer = dialog.current;
+    const source = trigger.current;
+    const target = expanded.current;
+    if (closing || !viewer || !source || !target) return;
+
+    function finish() {
+      viewer?.close();
+      setViewerDevice(null);
+      setClosing(false);
+      source?.focus({ preventScroll: true });
+    }
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+
+    setClosing(true);
+    const transform = getComputedStyle(target).transform;
+    animation.current?.cancel();
+    animation.current = target.animate(
+      [{ transform }, { transform: sourceTransform(source, viewer, target) }],
+      { duration: closeDuration, easing: "cubic-bezier(.42,0,.28,1)", fill: "forwards" },
+    );
+    animation.current.onfinish = finish;
   }
 
   return (
@@ -63,21 +172,22 @@ export function DukanProject() {
               type="button"
               aria-haspopup="dialog"
               aria-label={`${openLabel}: ${desktop[lang]}`}
-              onClick={() => open("desktop")}
-              className="group relative min-w-0 cursor-zoom-in overflow-hidden rounded-lg border border-[#63749a] bg-[#141e30] p-1 pb-2 shadow-[0_12px_30px_#0008] outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal sm:rounded-2xl sm:p-2 sm:pb-3"
+              onClick={(event) => open("desktop", event.currentTarget)}
+              className="group relative min-w-0 cursor-zoom-in rounded-lg outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal data-[lifted]:opacity-0 sm:rounded-2xl"
+              data-lifted={viewerDevice === "desktop" || undefined}
             >
-              <div className="mx-auto mb-1 h-0.5 w-6 rounded-full bg-white/35 sm:mb-2 sm:w-10" aria-hidden="true" />
-              <Image key={desktop.file} src={`${assetPath}${desktop.file}.png`} alt={desktop[lang]} width={1440} height={1000} sizes="(max-width: 760px) 72vw, (max-width: 1200px) 68vw, 840px" className="dukan-screen h-auto w-full rounded-sm sm:rounded-md" />
+              <DukanScreen device="desktop" file={desktop.file} label={desktop[lang]} preview />
               <Expand aria-hidden="true" className="absolute bottom-3 right-2 size-7 rounded-md bg-[#0b101b]/90 p-1.5 text-white transition-colors group-hover:bg-[#263a59] sm:bottom-5 sm:right-4 sm:size-9 sm:p-2" />
             </button>
             <button
               type="button"
               aria-haspopup="dialog"
               aria-label={`${openLabel}: ${mobile[lang]}`}
-              onClick={() => open("mobile")}
-              className="group relative min-w-0 cursor-zoom-in overflow-hidden rounded-[12%/5%] border border-[#63749a] bg-[#0d1627] p-[3%] shadow-[0_12px_30px_#0008] outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal"
+              onClick={(event) => open("mobile", event.currentTarget)}
+              className="group relative min-w-0 cursor-zoom-in rounded-[12%/5%] outline-offset-4 focus-visible:outline-2 focus-visible:outline-teal data-[lifted]:opacity-0"
+              data-lifted={viewerDevice === "mobile" || undefined}
             >
-              <Image key={mobile.file} src={`${assetPath}${mobile.file}.png`} alt={mobile[lang]} width={780} height={1864} sizes="(max-width: 1200px) 22vw, 240px" className="dukan-screen h-auto w-full rounded-[9%/4%]" />
+              <DukanScreen device="mobile" file={mobile.file} label={mobile[lang]} preview />
               <Expand aria-hidden="true" className="absolute bottom-2 right-1 size-6 rounded-md bg-[#0b101b]/90 p-1.5 text-white transition-colors group-hover:bg-[#263a59] sm:bottom-3 sm:right-3 sm:size-8" />
             </button>
           </div>
@@ -114,32 +224,40 @@ export function DukanProject() {
         </div>
       </Reveal>
 
-      <dialog
+      {viewerDevice && current && createPortal(<dialog
         ref={dialog}
-        aria-labelledby="dukan-viewer-title"
-        onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
-        className="dukan-viewer fixed inset-0 m-auto max-h-[94dvh] max-w-[96vw] overflow-auto rounded-2xl border border-white/20 bg-[#0b101b] p-3 text-white shadow-2xl backdrop:bg-black/85 backdrop:backdrop-blur-sm sm:p-4"
+        aria-label={current[lang]}
+        onCancel={(event) => { event.preventDefault(); close(); }}
+        onClick={(event) => { if (event.target === event.currentTarget) close(); }}
+        className="dukan-viewer fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-white open:grid open:place-items-center"
+        data-closing={closing || undefined}
       >
-        <div className="mb-3 flex items-center justify-between gap-5">
-          <p id="dukan-viewer-title" className="text-sm font-medium">{current[lang]}</p>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label={isKurdish ? "داخستن" : "Close screenshot"} className="grid size-10 cursor-pointer place-items-center rounded-full border border-white/20 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-teal">
-            <X aria-hidden="true" className="size-5" />
-          </button>
+        <button type="button" autoFocus onClick={close} aria-label={isKurdish ? "داخستن" : "Close screenshot"} className="absolute end-4 top-3 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/75 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-teal sm:end-5">
+          <X aria-hidden="true" className="size-5" />
+        </button>
+        <div ref={expanded} className="relative">
+          <div className="dukan-magnified">
+            <DukanScreen device={viewerDevice} file={current.file} label={current[lang]} />
+          </div>
         </div>
-        <Image
-          src={`${assetPath}${current.file}.png`}
-          alt={current[lang]}
-          width={viewerDevice === "desktop" ? 1440 : 780}
-          height={viewerDevice === "desktop" ? 1000 : 1864}
-          unoptimized
-          className="mx-auto block h-auto max-h-[76dvh] w-auto max-w-full rounded-lg object-contain"
-        />
-      </dialog>
+      </dialog>, document.body)}
 
       <style jsx global>{`
+        .dukan-magnified {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: var(--dukan-frame-width);
+          transform: translate(-50%, -50%) scale(var(--dukan-frame-scale));
+        }
+        .dukan-viewer::backdrop { background: rgba(5,5,5,.82); backdrop-filter: blur(10px); }
         @media (prefers-reduced-motion: no-preference) {
-          .dukan-screen, .dukan-viewer[open] { animation: dukan-enter 240ms ease-out both; }
+          .dukan-screen { animation: dukan-enter 240ms ease-out both; }
+          .dukan-viewer::backdrop { animation: dukan-shade-in ${openDuration}ms cubic-bezier(.42,0,.18,1) both; }
+          .dukan-viewer[data-closing]::backdrop { animation: dukan-shade-out ${closeDuration}ms ease both; }
           @keyframes dukan-enter { from { opacity: .7; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+          @keyframes dukan-shade-in { from { background: transparent; backdrop-filter: blur(0); } }
+          @keyframes dukan-shade-out { to { background: transparent; backdrop-filter: blur(0); } }
         }
       `}</style>
     </article>
