@@ -112,7 +112,7 @@ export const messages: Record<Lang, Messages> = {
     closeMenu: "Close menu",
     brand: "RozhEx",
 
-    heroHeadline: "CS graduates who build websites, apps, and systems.",
+    heroHeadline: "We build websites, apps, and systems.",
     heroBody:
       "RozhEx is Zheer and Armand. We design and build software for whoever needs it — websites, apps, systems, the whole range. Have a look at some of our work, then say hello.",
     heroCtaWork: "See our work",
@@ -174,7 +174,7 @@ export const messages: Record<Lang, Messages> = {
     ],
     uniProjectName: "Smart Home and Gas Detection System",
     uniBody:
-      "For our Computer Science degree we built a full smart-house prototype — gas detection, RFID access, an LCD status display, and sensors on a microcontroller. Not a breadboard demo. A complete model we showed at the CS exhibition.",
+      "We built a complete smart-house prototype with gas detection, RFID access, an LCD status display, and sensors connected to a microcontroller.",
 
     gameEyebrow: "Also, for fun",
     gameTitle: "Something we built just to play.",
@@ -198,13 +198,13 @@ export const messages: Record<Lang, Messages> = {
       "If off-the-shelf tools don't fit, we can build something that does — checkout, ops tools, internal dashboards, whatever the job needs.",
 
     aboutEyebrow: "About",
-    aboutTitle: "Two CS graduates. Real software.",
+    aboutTitle: "Two founders. Real software.",
     aboutBody:
-      "Zheer and Armand are computer science graduates who started RozhEx to build software people actually use. We take on websites, apps, and systems for whoever needs them — and we've already put real projects out into the world. Reach us by email; we're the ones doing the work.",
+      "Zheer and Armand started RozhEx to build software people actually use. We take on websites, apps, and systems for whoever needs them — and we've already put real projects out into the world. Reach us by email; we're the ones doing the work.",
     aboutZheerRole:
-      "Co-founder, CS graduate — more on the backend: APIs, data, servers, and making sure things run correctly behind the scenes.",
+      "Co-founder — more on the backend: APIs, data, servers, and making sure things run correctly behind the scenes.",
     aboutArmandRole:
-      "Co-founder, CS graduate — more on the interface: how the product looks and feels for the people using it.",
+      "Co-founder — more on the interface: how the product looks and feels for the people using it.",
 
     contactEyebrow: "Contact",
     contactTitle: "Say hello.",
@@ -229,7 +229,7 @@ export const messages: Record<Lang, Messages> = {
     formAnother: "Send another message",
 
     footerBlurb:
-      "Zheer & Armand — CS graduates building websites, apps, and systems.",
+      "Zheer & Armand — building websites, apps, and systems.",
     footerCopy: "© 2026 RozhEx. Built by Zheer & Armand.",
   },
 
@@ -243,7 +243,7 @@ export const messages: Record<Lang, Messages> = {
     brand: "RozhEx",
 
     heroHeadline:
-      "دەرچووی زانستی کۆمپیوتەر کە وێبسایت، ئەپ و سیستەم دروست دەکەن.",
+      "وێبسایت، ئەپ و سیستەم دروست دەکەین.",
     heroBody:
       "RozhEx بریتییە لە Zheer و Armand. نەرمەکاڵا دیزاین دەکەین و دروست دەکەین بۆ هەر کەسێک کە پێویستی پێیە — وێبسایت، ئەپ، سیستەم، هەموو جۆرێک. چەند کارێکمان ببینە، پاشان سڵاو بڵێ.",
     heroCtaWork: "بینینی کارەکان",
@@ -305,7 +305,7 @@ export const messages: Record<Lang, Messages> = {
     ],
     uniProjectName: "سیستەمی ماڵی زیرەک و دۆزینەوەی گاز",
     uniBody:
-      "بۆ خوێندنی زانستی کۆمپیوتەر مۆدێلی تەواوی ماڵێکی زیرەکمان دروست کرد — دۆزینەوەی گاز، دەروازەی RFID، شاشەی LCD بۆ دۆخ، و هەستەوەر لەسەر مایکرۆکۆنترۆڵەر. نەک نموونەی بۆردی تاقیکردنەوە. مۆدێلێکی تەواو کە لە پێشانگای زانستی کۆمپیوتەر پیشانمان دا.",
+      "مۆدێلی تەواوی ماڵێکی زیرەکمان دروست کرد — دۆزینەوەی گاز، دەروازەی RFID، شاشەی LCD بۆ دۆخ، و هەستەوەر لەسەر مایکرۆکۆنترۆڵەر.",
 
     gameEyebrow: "هەروەها، بۆ خۆشی",
     gameTitle: "شتێک کە تەنها بۆ یاریکردن دروستمان کرد.",
@@ -329,13 +329,13 @@ export const messages: Record<Lang, Messages> = {
       "ئەگەر ئامرازی ئامادەکراو ناگونجێت، دەتوانین شتێک دروست بکەین کە گونجاو بێت — وەرگرتنی پارە، ئامرازی کارەکان، داشبۆردی ناوخۆیی، یان هەر شتێک کە کارەکە پێویستی پێیە.",
 
     aboutEyebrow: "دەربارەمان",
-    aboutTitle: "دوو دەرچووی زانستی کۆمپیوتەر. نەرمەکاڵای ڕاستەقینە.",
+    aboutTitle: "دوو دامەزرێنەر. نەرمەکاڵای ڕاستەقینە.",
     aboutBody:
-      "Zheer و Armand دەرچووی زانستی کۆمپیوتەرن کە RozhExیان دەستپێکرد بۆ دروستکردنی نەرمەکاڵا کە خەڵک بەڕاستی بەکاری دەهێنن. وێبسایت، ئەپ و سیستەم بۆ هەر کەسێک دروست دەکەین کە پێویستی پێیە — و پێشتر پڕۆژەی ڕاستەقینەمان ناردووەتە دەرەوە. بە ئیمەیڵ پەیوەندیمان پێوە بکە؛ ئێمە خودی کارەکە دەکەین.",
+      "Zheer و Armand RozhExیان دەستپێکرد بۆ دروستکردنی نەرمەکاڵا کە خەڵک بەڕاستی بەکاری دەهێنن. وێبسایت، ئەپ و سیستەم بۆ هەر کەسێک دروست دەکەین کە پێویستی پێیە — و پێشتر پڕۆژەی ڕاستەقینەمان ناردووەتە دەرەوە. بە ئیمەیڵ پەیوەندیمان پێوە بکە؛ ئێمە خودی کارەکە دەکەین.",
     aboutZheerRole:
-      "هاودامەزرێنەر، دەرچووی زانستی کۆمپیوتەر — زیاتر لە لایەنی سێرڤەر و پشتەوە: API، داتا، و دڵنیابوون لەوەی شتەکان ڕاست کار دەکەن.",
+      "هاودامەزرێنەر — زیاتر لە لایەنی سێرڤەر و پشتەوە: API، داتا، و دڵنیابوون لەوەی شتەکان ڕاست کار دەکەن.",
     aboutArmandRole:
-      "هاودامەزرێنەر، دەرچووی زانستی کۆمپیوتەر — زیاتر لە لایەنی ڕووکار: چۆن بەرهەمەکە دەردەکەوێت و هەستی پێ دەکرێت بۆ بەکارهێنەر.",
+      "هاودامەزرێنەر — زیاتر لە لایەنی ڕووکار: چۆن بەرهەمەکە دەردەکەوێت و هەستی پێ دەکرێت بۆ بەکارهێنەر.",
 
     contactEyebrow: "پەیوەندی",
     contactTitle: "سڵاو بڵێ.",
@@ -360,7 +360,7 @@ export const messages: Record<Lang, Messages> = {
     formAnother: "نامەیەکی تر بنێرە",
 
     footerBlurb:
-      "Zheer و Armand — دەرچووی زانستی کۆمپیوتەر کە وێبسایت، ئەپ و سیستەم دروست دەکەن.",
+      "Zheer و Armand — وێبسایت، ئەپ و سیستەم دروست دەکەن.",
     footerCopy: "© 2026 RozhEx. دروستکراوە لەلایەن Zheer و Armand.",
   },
 };
