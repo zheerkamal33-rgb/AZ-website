@@ -44,6 +44,25 @@ export function DeliveryGallery() {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     viewer.showModal();
+
+    function sizePreview() {
+      if (!source || !viewer || !phone) return;
+      const width = source.offsetWidth;
+      const height = source.offsetHeight;
+      if (!width || !height) return;
+      // Lay out the same frame at gallery size, then scale the entire phone.
+      const scale = Math.min(viewer.clientWidth * 0.82 / width, viewer.clientHeight * 0.78 / height);
+      phone.style.width = `${width * scale}px`;
+      phone.style.height = `${height * scale}px`;
+      phone.style.setProperty("--gallery-phone-width", `${width}px`);
+      phone.style.setProperty("--gallery-phone-scale", String(scale));
+    }
+
+    sizePreview();
+    const resize = new ResizeObserver(sizePreview);
+    resize.observe(viewer);
+    resize.observe(source);
+
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       motion.current = phone.animate(
         [{ transform: galleryTransform(source, viewer, phone, openingIndex.current) }, { transform: restingTransform }],
@@ -51,6 +70,7 @@ export function DeliveryGallery() {
       );
     }
     return () => {
+      resize.disconnect();
       motion.current?.cancel();
       viewer.close();
       document.body.style.overflow = previous;
@@ -124,8 +144,10 @@ export function DeliveryGallery() {
         onPointerDown={(event) => { pointer.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }}
         onPointerUp={(event) => { const start = pointer.current; pointer.current = null; if (start && Math.abs(event.clientX - start.x) > 45 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) navigate(event.clientX < start.x ? 1 : -1); }}
         onPointerCancel={() => { pointer.current = null; }}>
-        <div key={selected} className={direction ? "delivery-phone-slide" : undefined} style={{ "--slide-from": `${direction * 55}px` } as React.CSSProperties}>
-          <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-[min(78vw,calc(78dvh*9/19.5))] pointer-events-none" priority />
+        <div key={selected} className={`absolute inset-0 ${direction ? "delivery-phone-slide" : ""}`} style={{ "--slide-from": `${direction * 55}px` } as React.CSSProperties}>
+          <div className="delivery-phone-magnified">
+            <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-full pointer-events-none" priority />
+          </div>
         </div>
       </div>
       <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-5 text-white">
@@ -135,14 +157,17 @@ export function DeliveryGallery() {
       </div>
     </dialog>, document.body)}
     <style jsx global>{`
-      .delivery-phone-trigger:hover .az-phone { filter: brightness(1.08); }
       [data-preview-open] .delivery-phone-trigger { animation-play-state:paused; }
       .delivery-phone-trigger[data-lifted] { opacity:0; }
       .delivery-phone-dialog { position:fixed; inset:0; margin:0; padding:0; width:100vw; max-width:none; height:100dvh; max-height:none; border:0; background:transparent; overflow:hidden; }
       .delivery-phone-dialog[open] { display:grid; place-items:center; }
       .delivery-phone-dialog::backdrop { animation:delivery-backdrop-in 650ms cubic-bezier(.42,0,.18,1) both; }
-      .delivery-phone-expanded { user-select:none; cursor:grab; }
+      .delivery-phone-expanded { position:relative; user-select:none; cursor:grab; }
       .delivery-phone-expanded:active { cursor:grabbing; }
+      .delivery-phone-magnified {
+        position:absolute; top:50%; left:50%; width:var(--gallery-phone-width);
+        transform:translate(-50%,-50%) scale(var(--gallery-phone-scale));
+      }
       .delivery-phone-slide { animation:delivery-slide 400ms cubic-bezier(.22,1,.36,1) both; }
       .delivery-phone-dialog.is-closing::backdrop { animation:delivery-backdrop-out 450ms ease both; }
       @keyframes delivery-slide { from { opacity:.35; transform:translateX(var(--slide-from)) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
