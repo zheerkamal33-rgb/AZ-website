@@ -78,7 +78,7 @@ export function SelectedWork() {
                 <PhoneFrame
                   src="/work/delivery/delivery-home-new.jpg"
                   alt="Delivery app home dashboard"
-                  className="az-float-slow absolute left-[4%] top-[12%] z-10 -rotate-[14deg] opacity-90 sm:left-[8%] sm:top-[8%]"
+                  className="az-float-slow absolute -left-[2%] top-[12%] z-10 -rotate-[14deg] opacity-90 sm:left-0 sm:top-[8%] lg:-left-[6%]"
                 />
                 <PhoneFrame
                   src="/work/delivery/delivery-deliveries-light.jpg"
@@ -89,7 +89,7 @@ export function SelectedWork() {
                 <PhoneFrame
                   src="/work/delivery/delivery-deliveries-dark.jpg"
                   alt="Delivery app deliveries list in dark mode"
-                  className="az-float-slow absolute right-[2%] top-[18%] z-20 rotate-[12deg] opacity-95 sm:right-[6%] sm:top-[14%]"
+                  className="az-float-slow absolute -right-[2%] top-[18%] z-20 rotate-[12deg] opacity-95 sm:right-0 sm:top-[14%] lg:-right-[6%]"
                 />
               </div>
             </Reveal>
