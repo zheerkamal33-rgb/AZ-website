@@ -10,6 +10,17 @@ const screens = [
   { src: "/work/delivery/delivery-deliveries-dark.jpg", alt: "Delivery app deliveries in dark mode", position: "az-float-slow absolute right-[2%] top-[18%] z-20 rotate-[12deg] sm:right-[6%] sm:top-[14%]" },
 ];
 
+const rotations = [-14, 0, 12];
+const restingTransform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+
+function galleryTransform(source: HTMLElement, viewer: HTMLElement, phone: HTMLElement, index: number) {
+  const start = source.getBoundingClientRect();
+  const end = viewer.getBoundingClientRect();
+  const x = start.left + start.width / 2 - end.left - end.width / 2;
+  const y = start.top + start.height / 2 - end.top - end.height / 2;
+  return `translate3d(${x}px, ${y}px, 0) rotate(${rotations[index]}deg) scale(${source.offsetWidth / phone.offsetWidth})`;
+}
+
 export function DeliveryGallery() {
   const [selected, setSelected] = useState<number | null>(null);
   const [closing, setClosing] = useState(false);
@@ -17,36 +28,52 @@ export function DeliveryGallery() {
   const trigger = useRef<HTMLButtonElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const expanded = useRef<HTMLDivElement>(null);
-  const origin = useRef({ x: 0, y: 0, scale: 1, rotation: 0 });
+  const phones = useRef<(HTMLButtonElement | null)[]>([]);
+  const openingIndex = useRef(0);
+  const motion = useRef<Animation | null>(null);
   const pointer = useRef<{ x: number; y: number } | null>(null);
-  const [direction, setDirection] = useState(1);
+  const [direction, setDirection] = useState(0);
   const isOpen = selected !== null;
 
   useLayoutEffect(() => {
     if (!isOpen) return;
-    dialog.current?.showModal();
-    const source = trigger.current?.getBoundingClientRect();
-    const target = expanded.current?.getBoundingClientRect();
-    if (source && target) {
-      origin.current = { x: source.x + source.width / 2 - target.x - target.width / 2, y: source.y + source.height / 2 - target.y - target.height / 2, scale: (trigger.current?.offsetWidth ?? source.width) / target.width, rotation: Number(trigger.current?.dataset.rotation ?? 0) };
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const { x, y, scale, rotation } = origin.current;
-        expanded.current?.animate([{ transform: `translate(${x}px,${y}px) rotate(${rotation}deg) scale(${scale})` }, { transform: "translate(0,0) rotate(0) scale(1)" }], { duration: 700, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" });
-      }
-    }
+    const viewer = dialog.current;
+    const phone = expanded.current;
+    const source = trigger.current;
+    if (!viewer || !phone || !source) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = previous; };
+    viewer.showModal();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      motion.current = phone.animate(
+        [{ transform: galleryTransform(source, viewer, phone, openingIndex.current) }, { transform: restingTransform }],
+        { duration: 650, easing: "cubic-bezier(.42,0,.18,1)" },
+      );
+    }
+    return () => {
+      motion.current?.cancel();
+      viewer.close();
+      document.body.style.overflow = previous;
+    };
   }, [isOpen]);
 
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
 
   function close() {
-    if (closing) return;
+    if (closing || selected === null) return;
     setClosing(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const { x, y, scale, rotation } = origin.current;
-    if (!reduced) expanded.current?.animate([{ transform: "translate(0,0) rotate(0) scale(1)", opacity: 1 }, { transform: `translate(${x}px,${y}px) rotate(${rotation}deg) scale(${scale})`, opacity: 0 }], { duration: 450, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    const phone = expanded.current;
+    const viewer = dialog.current;
+    const destination = phones.current[selected];
+    if (!reduced && phone && viewer && destination) {
+      const from = getComputedStyle(phone).transform;
+      motion.current?.cancel();
+      motion.current = phone.animate(
+        [{ transform: from }, { transform: galleryTransform(destination, viewer, phone, selected) }],
+        { duration: 450, easing: "cubic-bezier(.42,0,.28,1)", fill: "forwards" },
+      );
+    }
     timer.current = setTimeout(() => {
       dialog.current?.close();
       setSelected(null);
@@ -62,15 +89,21 @@ export function DeliveryGallery() {
   }
 
   return <>
-    <div className="az-stage relative mx-auto flex min-h-[22rem] items-end justify-center pb-4 sm:min-h-[26rem] md:min-h-[28rem]">
+    <div data-preview-open={isOpen || undefined} className="az-stage relative mx-auto flex min-h-[22rem] items-end justify-center pb-4 sm:min-h-[26rem] md:min-h-[28rem]">
       <div className="pointer-events-none absolute inset-x-8 bottom-0 h-24 rounded-[100%] bg-teal/15 blur-2xl" aria-hidden />
       {screens.map((screen, index) => <button
         key={screen.src}
         type="button"
         aria-label={`Enlarge ${screen.alt}`}
         aria-haspopup="dialog"
-        data-rotation={index === 0 ? -14 : index === 2 ? 12 : 0}
-        onClick={(event) => { trigger.current = event.currentTarget; setSelected(index); }}
+        ref={(element) => { phones.current[index] = element; }}
+        data-lifted={index === selected || undefined}
+        onClick={(event) => {
+          trigger.current = event.currentTarget;
+          openingIndex.current = index;
+          setDirection(0);
+          setSelected(index);
+        }}
         className={`delivery-phone-trigger w-[min(42vw,11.5rem)] shrink-0 cursor-zoom-in rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#e7bd62] sm:w-[13.5rem] md:w-[15rem] ${screen.position}`}
       >
         <PhoneFrame src={screen.src} alt={screen.alt} className="!w-full" priority={index === 1} />
@@ -91,8 +124,8 @@ export function DeliveryGallery() {
         onPointerDown={(event) => { pointer.current = { x: event.clientX, y: event.clientY }; event.currentTarget.setPointerCapture(event.pointerId); }}
         onPointerUp={(event) => { const start = pointer.current; pointer.current = null; if (start && Math.abs(event.clientX - start.x) > 45 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) navigate(event.clientX < start.x ? 1 : -1); }}
         onPointerCancel={() => { pointer.current = null; }}>
-        <div key={selected} className="delivery-phone-slide" style={{ "--slide-from": `${direction * 55}px` } as React.CSSProperties}>
-          <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-[min(78vw,calc(78dvh*9/19.5))] pointer-events-none" priority />
+        <div key={selected} className={direction ? "delivery-phone-slide" : undefined} style={{ "--slide-from": `${direction * 55}px` } as React.CSSProperties}>
+          <PhoneFrame src={screens[selected].src} alt={screens[selected].alt} className="!w-[min(82vw,calc(82dvh*589/1280))] pointer-events-none" sizes="min(82vw, 38dvh)" priority />
         </div>
       </div>
       <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-5 text-white">
@@ -103,19 +136,22 @@ export function DeliveryGallery() {
     </dialog>, document.body)}
     <style jsx global>{`
       .delivery-phone-trigger:hover .az-phone { filter: brightness(1.08); }
+      [data-preview-open] .delivery-phone-trigger { animation-play-state:paused; }
+      .delivery-phone-trigger[data-lifted] { opacity:0; }
       .delivery-phone-dialog { position:fixed; inset:0; margin:0; padding:0; width:100vw; max-width:none; height:100dvh; max-height:none; border:0; background:transparent; overflow:hidden; }
       .delivery-phone-dialog[open] { display:grid; place-items:center; }
-      .delivery-phone-dialog::backdrop { background:rgba(5,5,5,.86); backdrop-filter:blur(12px); animation:delivery-backdrop-in 280ms ease both; }
-      .delivery-phone-expanded { user-select:none; cursor:grab; filter:drop-shadow(0 20px 45px rgba(0,0,0,.5)); }
+      .delivery-phone-dialog::backdrop { animation:delivery-backdrop-in 650ms cubic-bezier(.42,0,.18,1) both; }
+      .delivery-phone-expanded { user-select:none; cursor:grab; }
       .delivery-phone-expanded:active { cursor:grabbing; }
       .delivery-phone-slide { animation:delivery-slide 400ms cubic-bezier(.22,1,.36,1) both; }
       .delivery-phone-dialog.is-closing::backdrop { animation:delivery-backdrop-out 450ms ease both; }
       @keyframes delivery-slide { from { opacity:.35; transform:translateX(var(--slide-from)) scale(.97); } to { opacity:1; transform:translateX(0) scale(1); } }
-      @keyframes delivery-phone-in { from { opacity:0; transform:translateY(35px) scale(.72) rotate(-3deg); } to { opacity:1; transform:translateY(0) scale(1) rotate(0); } }
-      @keyframes delivery-phone-out { to { opacity:0; transform:translateY(20px) scale(.84); } }
-      @keyframes delivery-backdrop-in { from { opacity:0; } to { opacity:1; } }
-      @keyframes delivery-backdrop-out { to { opacity:0; } }
-      @media(prefers-reduced-motion:reduce) { .delivery-phone-slide,.delivery-phone-dialog::backdrop { animation:none!important; } }
+      @keyframes delivery-backdrop-in { to { background:rgba(5,5,5,.82); backdrop-filter:blur(10px); } }
+      @keyframes delivery-backdrop-out { from { background:rgba(5,5,5,.82); backdrop-filter:blur(10px); } to { background:transparent; backdrop-filter:blur(0); } }
+      @media(prefers-reduced-motion:reduce) {
+        .delivery-phone-slide,.delivery-phone-dialog::backdrop { animation:none!important; }
+        .delivery-phone-dialog::backdrop { background:rgba(5,5,5,.82); }
+      }
     `}</style>
   </>;
 }

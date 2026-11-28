@@ -6,11 +6,13 @@ export function PhoneFrame({
   alt,
   className,
   priority = false,
+  sizes = "(max-width: 768px) 42vw, 240px",
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
+  sizes?: string;
 }) {
   return (
     <div
@@ -19,21 +21,19 @@ export function PhoneFrame({
         className
       )}
     >
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/15 bg-[#101010] p-[0.35rem] shadow-[0_28px_60px_-20px_rgba(0,0,0,0.65)] ring-1 ring-black/40 sm:rounded-[2.35rem] sm:p-[0.4rem]">
-        <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex justify-center pt-2 sm:pt-2.5">
-          <div className="h-4 w-[28%] rounded-full bg-black sm:h-5" />
-        </div>
-        <div className="relative aspect-[9/19.5] overflow-hidden rounded-[1.65rem] bg-black sm:rounded-[1.9rem]">
+      <div className="relative aspect-[589/1280] overflow-hidden rounded-[13%/6%] bg-[#111] shadow-[inset_0_0_0_1px_#ffffff30,0_18px_36px_-18px_#000]">
+        <div className="absolute inset-x-[2.5%] inset-y-[2.5%] overflow-hidden rounded-[11%/5.1%] bg-black">
           <Image
             src={src}
             alt={alt}
             fill
-            sizes="(max-width: 768px) 42vw, 240px"
+            sizes={sizes}
             quality={90}
-            className="object-cover object-top"
+            className="object-contain"
             priority={priority}
             loading={priority ? undefined : "lazy"}
           />
+          <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[1.25%] aspect-[3.5/1] w-[30%] -translate-x-1/2 rounded-full bg-black" />
         </div>
       </div>
     </div>
