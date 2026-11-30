@@ -2,13 +2,13 @@
 
 import {
   BarcodeScanner,
-  LaptopFrame,
   MonitorFrame,
   TabletFrame,
 } from "@/components/device-frames";
 import { useLanguage } from "@/components/language-provider";
 import { LatinText } from "@/components/latin-text";
 import { Reveal } from "@/components/reveal";
+import { CashierGallery } from "@/components/cashier-gallery";
 import { DeliveryGallery } from "@/components/delivery-gallery";
 import { DukanProject } from "@/components/dukan-project";
 
@@ -77,7 +77,7 @@ export function SelectedWork() {
         </article>
 
         {/* Cashier */}
-        <article className="mt-24 border-t border-white/10 pt-16 sm:mt-28 lg:pt-20">
+        <article id="cashier" className="mt-24 border-t border-white/10 pt-16 sm:mt-28 lg:pt-20">
           <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
             <Reveal className="order-2 lg:order-1">
               <div className="az-stage relative pb-4">
@@ -85,12 +85,7 @@ export function SelectedWork() {
                   className="pointer-events-none absolute -inset-6 rounded-3xl bg-gradient-to-br from-teal/10 via-transparent to-[#b78a35]/15 blur-xl"
                   aria-hidden
                 />
-                <LaptopFrame
-                  src="/work/cashier/cashier-pos.png"
-                  alt="AZ Market Cashier point of sale"
-                  className="az-float relative z-20"
-                  priority
-                />
+                <CashierGallery />
                 <BarcodeScanner className="az-float-slow pointer-events-none absolute -bottom-2 -right-1 z-30 w-[34%] max-w-[11rem] rotate-[18deg] sm:-right-3 sm:bottom-0 sm:w-[30%] md:-right-5 lg:-bottom-4" />
               </div>
             </Reveal>

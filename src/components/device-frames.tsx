@@ -290,12 +290,14 @@ export function LaptopFrame({
   className,
   priority = false,
   chromeLabel = "az-market · cashier",
+  screenAspect = "16 / 9",
 }: {
   src: string;
   alt: string;
   className?: string;
   priority?: boolean;
   chromeLabel?: string;
+  screenAspect?: string;
 }) {
   return (
     <div className={cn("az-laptop relative w-full max-w-3xl", className)}>
@@ -308,7 +310,7 @@ export function LaptopFrame({
             {chromeLabel}
           </div>
         </div>
-        <div className="relative aspect-[16/9] bg-white">
+        <div className="relative bg-white" style={{ aspectRatio: screenAspect }}>
           <Image
             src={src}
             alt={alt}
