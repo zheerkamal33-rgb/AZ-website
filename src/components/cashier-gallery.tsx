@@ -6,11 +6,11 @@ import { useLanguage } from "@/components/language-provider";
 import { LaptopFrame } from "@/components/device-frames";
 
 const screens = [
-  { src: "/work/cashier/new/WebP/02-checkout.webp", alt: "Checkout", ku: "فرۆشتن" },
-  { src: "/work/cashier/new/WebP/03-products.webp", alt: "Products", ku: "کاڵاکان" },
-  { src: "/work/cashier/new/WebP/04-analysis.webp", alt: "Analysis", ku: "شیکاری" },
-  { src: "/work/cashier/new/WebP/05-analysis-dark.webp", alt: "Analysis in dark mode", ku: "شیکاری بە دۆخی تاریک" },
-  { src: "/work/cashier/new/WebP/01-sign-in.webp", alt: "Sign in", ku: "چوونەژوورەوە" },
+  { src: "/work/cashier/kurdish/WebP/02-checkout.webp", alt: "Checkout", ku: "فرۆشتن" },
+  { src: "/work/cashier/kurdish/WebP/03-products.webp", alt: "Products", ku: "کاڵاکان" },
+  { src: "/work/cashier/kurdish/WebP/04-analysis.webp", alt: "Analysis", ku: "شیکاری" },
+  { src: "/work/cashier/kurdish/WebP/05-analysis-dark.webp", alt: "Analysis in dark mode", ku: "شیکاری بە دۆخی تاریک" },
+  { src: "/work/cashier/kurdish/WebP/01-sign-in.webp", alt: "Sign in", ku: "چوونەژوورەوە" },
 ];
 const rotations = [0];
 const restingTransform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
