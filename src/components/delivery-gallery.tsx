@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { playSound } from "@/lib/sound";
 import { PhoneFrame } from "@/components/device-frames";
 
 const screens = [
@@ -81,6 +82,7 @@ export function DeliveryGallery() {
 
   function close() {
     if (closing || selected === null) return;
+    playSound("close");
     setClosing(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const phone = expanded.current;
@@ -104,6 +106,7 @@ export function DeliveryGallery() {
 
   function navigate(step: number) {
     if (closing) return;
+    playSound("swipe");
     setDirection(step);
     setSelected((current) => current === null ? null : (current + step + screens.length) % screens.length);
   }
@@ -114,6 +117,7 @@ export function DeliveryGallery() {
       {screens.map((screen, index) => <button
         key={screen.src}
         type="button"
+        data-sound="open"
         aria-label={`Enlarge ${screen.alt}`}
         aria-haspopup="dialog"
         ref={(element) => { phones.current[index] = element; }}
@@ -137,7 +141,7 @@ export function DeliveryGallery() {
       onKeyDown={(event) => { if (event.key === "ArrowRight" || event.key === "ArrowLeft") { event.preventDefault(); navigate(event.key === "ArrowRight" ? 1 : -1); } }}
       onClick={(event) => { if (event.target === event.currentTarget) close(); }}
     >
-      <button type="button" autoFocus aria-label="Close enlarged phone" onClick={close} className="absolute right-5 top-5 z-20 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/60 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#e7bd62]">
+      <button type="button" data-sound="none" autoFocus aria-label="Close enlarged phone" onClick={close} className="absolute right-5 top-5 z-20 grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/60 text-white hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-[#e7bd62]">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
       </button>
       <div ref={expanded} className="delivery-phone-expanded" style={{ touchAction: "pan-y" }}
@@ -151,9 +155,9 @@ export function DeliveryGallery() {
         </div>
       </div>
       <div className="absolute bottom-4 inset-x-0 flex items-center justify-center gap-5 text-white">
-        <button type="button" aria-label="Previous phone" onClick={() => navigate(-1)} className="h-11 w-11 rounded-full border border-white/25 bg-black/60 text-2xl cursor-pointer">‹</button>
+        <button type="button" data-sound="none" aria-label="Previous phone" onClick={() => navigate(-1)} className="h-11 w-11 rounded-full border border-white/25 bg-black/60 text-2xl cursor-pointer">‹</button>
         <span aria-live="polite" className="text-sm tabular-nums">{selected + 1} / {screens.length}</span>
-        <button type="button" aria-label="Next phone" onClick={() => navigate(1)} className="h-11 w-11 rounded-full border border-white/25 bg-black/60 text-2xl cursor-pointer">›</button>
+        <button type="button" data-sound="none" aria-label="Next phone" onClick={() => navigate(1)} className="h-11 w-11 rounded-full border border-white/25 bg-black/60 text-2xl cursor-pointer">›</button>
       </div>
     </dialog>, document.body)}
     <style jsx global>{`

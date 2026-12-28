@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { playSound } from "@/lib/sound";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { useLanguage } from "@/components/language-provider";
@@ -131,6 +132,7 @@ export function DukanProject() {
     const source = trigger.current;
     const target = expanded.current;
     if (closing || !current || !viewer || !source || !target) return;
+    playSound("close");
 
     function finish() {
       viewer?.close();
@@ -177,6 +179,7 @@ export function DukanProject() {
             <button
               key={screen.file}
               type="button"
+              data-sound="open"
               aria-haspopup="dialog"
               aria-label={`${openLabel}: ${screen[lang]}`}
               onClick={(event) => open(screen, event.currentTarget)}
@@ -197,7 +200,7 @@ export function DukanProject() {
         className="dukan-viewer fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-white open:grid open:place-items-center"
         data-closing={closing || undefined}
       >
-        <button type="button" autoFocus onClick={close} aria-label={isKurdish ? "داخستن" : "Close screenshot"} className="absolute end-4 top-3 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/75 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-teal sm:end-5">
+        <button type="button" data-sound="none" autoFocus onClick={close} aria-label={isKurdish ? "داخستن" : "Close screenshot"} className="absolute end-4 top-3 z-10 grid size-11 cursor-pointer place-items-center rounded-full border border-white/25 bg-black/75 hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-teal sm:end-5">
           <X aria-hidden="true" className="size-5" />
         </button>
         <div ref={expanded} className="relative">

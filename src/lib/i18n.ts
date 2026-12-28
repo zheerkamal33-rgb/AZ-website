@@ -9,6 +9,8 @@ export type Messages = {
   navContact: string;
   openMenu: string;
   closeMenu: string;
+  soundOn: string;
+  soundOff: string;
   brand: string;
 
   heroHeadline: string;
@@ -110,6 +112,8 @@ export const messages: Record<Lang, Messages> = {
     navContact: "Contact",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    soundOn: "Turn sound on",
+    soundOff: "Turn sound off",
     brand: "RozhEx",
 
     heroHeadline: "We build websites, apps, and systems.",
@@ -240,6 +244,8 @@ export const messages: Record<Lang, Messages> = {
     navContact: "پەیوەندی",
     openMenu: "کردنەوەی لیستە",
     closeMenu: "داخستنی لیستە",
+    soundOn: "کردنەوەی دەنگ",
+    soundOff: "کوژاندنەوەی دەنگ",
     brand: "RozhEx",
 
     heroHeadline:

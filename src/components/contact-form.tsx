@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLanguage } from "@/components/language-provider";
 import { LatinText } from "@/components/latin-text";
+import { playSound } from "@/lib/sound";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -135,12 +136,14 @@ export function ContactForm() {
     }
 
     if (!name || !email || !message) {
+      playSound("error");
       setStatus("error");
       setError(t.formErrorRequired);
       return;
     }
 
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      playSound("error");
       setStatus("error");
       setError(t.formErrorEmail);
       return;
@@ -153,6 +156,7 @@ export function ContactForm() {
       } else {
         await sendViaApi({ name, email, message });
       }
+      playSound("success");
       setStatus("success");
       form.reset();
     } catch {
@@ -165,6 +169,7 @@ export function ContactForm() {
         formRef.current.submit();
         return;
       }
+      playSound("error");
       setStatus("error");
       setError(t.formErrorSend);
     }

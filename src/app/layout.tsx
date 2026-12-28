@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Figtree, Noto_Sans_Arabic, Syne } from "next/font/google";
 import Script from "next/script";
 import { LanguageProvider } from "@/components/language-provider";
+import { SoundEffects } from "@/components/sound-effects";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -44,7 +45,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
         <Script src="/az-nav-boot.js" strategy="beforeInteractive" />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          <SoundEffects />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );

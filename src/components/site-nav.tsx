@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { BrandMark } from "@/components/brand-mark";
 import { useLanguage } from "@/components/language-provider";
+import { SoundToggle } from "@/components/sound-effects";
 import { cn } from "@/lib/utils";
 
 export function SiteNav() {
@@ -61,6 +62,8 @@ export function SiteNav() {
               </li>
             ))}
           </ul>
+
+          <SoundToggle />
 
           <div
             className="az-latin relative z-10 flex items-center rounded-md border border-white/15 bg-white/5 p-0.5 text-xs font-semibold tracking-wide"
